@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabibak | البروفايل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile-nav.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xl">👤</div>
+                <div>
+                    <p class="font-bold" id="nav-user-name">حسابي</p>
+                    <p class="text-xs text-gray-500">Tabibak</p>
+                </div>
+            </div>
+            <a href="../index.html" class="text-2xl font-bold text-blue-600">Tabibak</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-5 py-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <p class="text-blue-600 font-semibold mb-2">مساحتك الشخصية</p>
+                <h1 class="text-3xl md:text-4xl font-bold">البروفايل</h1>
+                <p class="text-gray-500 mt-2">تابع بيانات حسابك وطلبات المواعيد من مكان واحد.</p>
+            </div>
+            <button id="logout-btn" type="button" class="bg-white border border-red-200 text-red-600 px-5 py-3 rounded-xl hover:bg-red-50">تسجيل الخروج</button>
+        </div>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <article class="bg-white rounded-2xl p-5 shadow-sm">
+                <p class="text-gray-500 mb-2">إجمالي طلبات الحجز</p>
+                <p id="stat-total" class="text-3xl font-bold text-blue-600">0</p>
+            </article>
+            <article class="bg-white rounded-2xl p-5 shadow-sm">
+                <p class="text-gray-500 mb-2">عدد الدكاترة المختلفين</p>
+                <p id="stat-doctors" class="text-3xl font-bold text-blue-600">0</p>
+            </article>
+            <article class="bg-white rounded-2xl p-5 shadow-sm">
+                <p class="text-gray-500 mb-2">المواعيد القادمة</p>
+                <p id="stat-upcoming" class="text-3xl font-bold text-blue-600">0</p>
+            </article>
+            <article class="bg-white rounded-2xl p-5 shadow-sm">
+                <p class="text-gray-500 mb-2">حالة الحساب</p>
+                <p class="text-xl font-bold text-green-600 mt-1">نشط</p>
+            </article>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <section class="lg:col-span-1 bg-white rounded-2xl shadow-sm p-6">
+                <h2 class="text-xl font-bold mb-5">بياناتي الشخصية</h2>
+                <div id="profile-message" class="hidden mb-4 rounded-xl p-3 text-sm"></div>
+                <form id="profile-form" class="space-y-4">
+                    <label class="block font-semibold">الاسم بالكامل
+                        <input id="profile-name" type="text" required class="w-full border rounded-xl px-4 py-3 mt-2 font-normal">
+                    </label>
+                    <label class="block font-semibold">رقم الهاتف
+                        <input id="profile-phone" type="tel" required class="w-full border rounded-xl px-4 py-3 mt-2 font-normal">
+                    </label>
+                    <label class="block font-semibold">البريد الإلكتروني
+                        <input id="profile-email" type="email" readonly class="w-full border rounded-xl px-4 py-3 mt-2 bg-gray-100 text-gray-500">
+                    </label>
+                    <button type="submit" class="w-full bg-blue-600 text-white rounded-xl py-3 font-bold hover:bg-blue-700">حفظ التعديلات</button>
+                </form>
+                <p class="text-xs text-gray-400 leading-6 mt-4">التعديلات محفوظة محليًا في هذا المتصفح ضمن النسخة التجريبية.</p>
+            </section>
+
+            <section class="lg:col-span-2 bg-white rounded-2xl shadow-sm p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h2 class="text-xl font-bold">حجوزاتي</h2>
+                        <p class="text-gray-500 text-sm mt-1">كل طلبات المواعيد التي أضفتها بهذا الحساب.</p>
+                    </div>
+                    <a href="doctors.html" class="inline-block text-center bg-blue-50 text-blue-700 rounded-xl px-4 py-2 hover:bg-blue-100">احجز موعدًا جديدًا</a>
+                </div>
+                <div id="appointments-list" class="space-y-4"></div>
+            </section>
+        </div>
+        <p class="text-xs text-gray-400 leading-6 mt-6">تنبيه: الموقع نسخة Front-End تجريبية؛ طلبات الحجز لا تُرسل إلى عيادات ولا تُعد مواعيد طبية مؤكدة.</p>
+    </main>
+
+    <script src="../js/profile.js"></script>
+    <script src="../js/mobile-nav.js"></script>
+</body>
+</html>
