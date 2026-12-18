@@ -39,6 +39,21 @@ box.innerHTML = `
 
 const dateInput = document.getElementById("appointment-date");
 
+// تعبئة بيانات المستخدم المسجل إن كانت متاحة
+try {
+    const currentEmail = sessionStorage.getItem("tabibakCurrentUser");
+    const users = JSON.parse(localStorage.getItem("tabibakDemoUsers") || "[]");
+    const currentUser = users.find(user => user.email === currentEmail);
+    if (currentUser) {
+        const patientName = document.getElementById("patient-name");
+        const patientPhone = document.getElementById("patient-phone");
+        if (patientName && !patientName.value) patientName.value = currentUser.name || "";
+        if (patientPhone && !patientPhone.value) patientPhone.value = currentUser.phone || "";
+    }
+} catch (error) {
+    // Continue with the booking form if stored profile data is unavailable.
+}
+
 if (dateInput) {
 const now = new Date();
 const localDate = new Date(now - now.getTimezoneOffset() * 60000)
@@ -74,11 +89,45 @@ if (Number.isNaN(chosen.getTime()) || chosen < today) {
     return;
 }
 
+// حفظ الطلب في سجل حساب المستخدم (تجربة محلية فقط)
+const currentEmail = sessionStorage.getItem("tabibakCurrentUser");
+const appointmentsKey = "tabibakDemoAppointments";
+let appointments = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(appointmentsKey) || "[]");
+    appointments = Array.isArray(saved) ? saved : [];
+} catch (error) {
+    appointments = [];
+}
+
+const appointment = {
+    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
+    userEmail: currentEmail,
+    doctorId: d.id,
+    doctorName: d.name,
+    specialty: d.specialty,
+    city: d.city,
+    area: d.area,
+    price: d.price,
+    patientName: name,
+    patientPhone: phone,
+    date: date,
+    time: time,
+    status: "booked",
+    createdAt: new Date().toISOString()
+};
+
+appointments.push(appointment);
+localStorage.setItem(appointmentsKey, JSON.stringify(appointments));
+
 success.className = "mt-4 p-4 rounded-xl bg-green-50 text-green-800";
 success.innerHTML = `
-    <strong class="block mb-2">تمت  إدخال طلب الموعد بنجاح</strong>
+    <strong class="block mb-2">تم حفظ طلب الموعد في حسابك بنجاح</strong>
     <p>الطبيب: ${d.name}</p>
-    <p>التاريخ: ${date} — الوقت: ${time}</p>`;
+    <p>التاريخ: ${date} — الوقت: ${time}</p>
+    <p class="mt-2 text-sm">يمكنك مراجعة الطلب من صفحة البروفايل. هذا حجز تجريبي محفوظ في المتصفح فقط وليس حجزًا فعليًا لدى العيادة.</p>`;
+form.querySelector('[type="submit"]').disabled = true;
 
 });
 })();

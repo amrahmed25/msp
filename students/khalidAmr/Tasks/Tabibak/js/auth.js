@@ -235,6 +235,18 @@
                 );
 
                 setTimeout(function () {
+                    const returnTo = params.get("returnTo");
+                    if (returnTo) {
+                        try {
+                            const target = new URL(returnTo, window.location.href);
+                            if (target.origin === window.location.origin) {
+                                window.location.href = target.href;
+                                return;
+                            }
+                        } catch (error) {
+                            // If the return URL is invalid, use the home page.
+                        }
+                    }
                     window.location.href = "../index.html";
                 }, 800);
 
