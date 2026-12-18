@@ -106,12 +106,12 @@ const khaledAbdelhady={
 
 
       {
-        title:"",
+        title:"HUE",
         folder: "./students/Khaled3bdelhady/HUE_Interior_App/",
         preview: "./students/Khaled3bdelhady/HUE_Interior_App/assets/design-process-collage.jpg",
-        description: " ",
+        description: "HUE ",
         technologies: ["HTML", "CSS", "JavaScript"],
-        github: ""
+        github: "https://github.com/amrahmed25/msp/tree/main/students/Khaled3bdelhady/HUE_Interior_App"
       },
 
     ]
