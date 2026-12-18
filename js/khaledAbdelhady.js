@@ -104,6 +104,16 @@ const khaledAbdelhady={
         github: "https://github.com/amrahmed25/msp/tree/main/students/Khaled3bdelhady/Student%20System"
       },
 
+
+      {
+        title:"",
+        folder: "./students/Khaled3bdelhady/HUE_Interior_App/",
+        preview: "./students/Khaled3bdelhady/HUE_Interior_App/assets/design-process-collage.jpg",
+        description: " ",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        github: ""
+      },
+
     ]
   };
   export default khaledAbdelhady;

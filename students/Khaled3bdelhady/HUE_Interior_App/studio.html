@@ -1,0 +1,414 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My moodboard — HUE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="showcase.css">
+  </head>
+
+  <body>
+    <div class="announcement">
+      <span class="pulse"></span>
+      A more personal way to design your space
+      <span class="announce-right">MADE AROUND YOU ↗</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">h<span>u</span>e</span>
+        <span class="brand-caption">HOME · DESIGN · EXPRESSION</span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore styles</a>
+        <a class="active" href="studio.html">My moodboard</a>
+        <a href="budget.html">Budget planner</a>
+        <a href="designers.html">Designers</a>
+        <a href="contact.html">Work &amp; contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-button"
+          id="settingsToggle"
+          type="button"
+          aria-label="Open settings"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.77.42l-.06.06h-3.4l-.03-.08a1.7 1.7 0 0 0-1.39-1.18 1.7 1.7 0 0 0-1.49.55l-.06.06-2.94-1.7.02-.08a1.7 1.7 0 0 0-.42-1.77l-.06-.06v-3.4l.08-.03a1.7 1.7 0 0 0 1.18-1.39 1.7 1.7 0 0 0-.55-1.49l-.06-.06 1.7-2.94.08.02a1.7 1.7 0 0 0 1.77-.42l.06-.06h3.4l.03.08a1.7 1.7 0 0 0 1.39 1.18 1.7 1.7 0 0 0 1.49-.55l.06-.06 2.94 1.7-.02.08a1.7 1.7 0 0 0 .42 1.77l.06.06v3.4z"></path>
+          </svg>
+        </button>
+
+        <button class="mobile-menu" id="mobileMenu" type="button">☰</button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-hero section-wrap">
+        <div class="page-kicker">COLLECT WHAT MOVES YOU</div>
+        <h1>Your ideas, in<br><em>one living moodboard.</em></h1>
+        <p>
+          Save a design direction, name your project, and keep a visual starting
+          point for your next room refresh.
+        </p>
+      </section>
+
+      <section class="page-content section-wrap">
+        <div class="studio-layout">
+          <div class="studio-panel">
+            <h2>Your canvas</h2>
+            <p>
+              A sample moodboard inspired by warm modern interiors. Your chosen
+              direction and notes can be saved locally in this demo.
+            </p>
+
+            <div class="mood-canvas">
+              <span class="canvas-label">HUE / CONCEPT BOARD</span>
+              <div class="canvas-img"></div>
+
+              <div class="canvas-swatches">
+                <i style="--sw: #d5bca4"></i>
+                <i style="--sw: #b7654a"></i>
+                <i style="--sw: #7d8572"></i>
+                <i style="--sw: #f3efe7"></i>
+              </div>
+
+              <div class="canvas-note">
+                <small>MOOD / 01</small>
+                <strong id="canvasTitle">Earth, softened.</strong>
+              </div>
+            </div>
+
+            <div class="saved-list" id="savedItems">
+              <div class="saved-item">
+                <span>Warm modern living · Sample board</span>
+                <span>✳</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-panel">
+            <h2>Make it yours</h2>
+            <p>
+              Give your board a purpose. Save your project name, room, style,
+              and the feeling you want to create.
+            </p>
+
+            <form id="moodForm" class="mood-controls">
+              <label>
+                PROJECT NAME
+                <input
+                  id="projectName"
+                  placeholder="e.g. My calm bedroom"
+                  required
+                >
+              </label>
+
+              <label>
+                ROOM
+                <select id="projectRoom">
+                  <option>Living room</option>
+                  <option>Bedroom</option>
+                  <option>Dining room</option>
+                  <option>Home office</option>
+                </select>
+              </label>
+
+              <label>
+                DESIGN DIRECTION
+                <select id="projectStyle">
+                  <option>Warm minimal</option>
+                  <option>Modern organic</option>
+                  <option>Contemporary bold</option>
+                  <option>Quiet luxury</option>
+                  <option>Soft natural</option>
+                  <option>Earth &amp; clay</option>
+                </select>
+              </label>
+
+              <label>
+                THE FEELING YOU WANT
+                <textarea
+                  id="projectNote"
+                  rows="3"
+                  placeholder="Calm, warm, uncluttered, with natural textures..."
+                ></textarea>
+              </label>
+
+              <button class="btn-primary-custom" type="submit">
+                Save moodboard <span>↗</span>
+              </button>
+            </form>
+
+            <button
+              class="text-link"
+              id="clearBoards"
+              type="button"
+              style="margin-top: 18px"
+            >
+              Clear saved boards <span>×</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-content section-wrap" id="spaceSec">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          YOUR SPACE
+        </div>
+
+        <h2 class="sp-h">Show us the room you want to change.</h2>
+        <p class="sp-note">
+          Take a photo or upload one, then add the size. Save it with your
+          moodboard or share it with a designer.
+        </p>
+
+        <div class="sp-grid">
+          <div>
+            <div class="sp-prev" id="spPrev"></div>
+
+            <div class="sp-btns">
+              <button class="eq-btn" id="spCamBtn" type="button">
+                Take a photo
+              </button>
+
+              <label class="eq-btn ghost sp-cam" style="margin: 0">
+                Upload from gallery
+                <input
+                  id="spGallery"
+                  type="file"
+                  accept="image/*"
+                  hidden
+                >
+              </label>
+
+              <input
+                id="spPhoto"
+                type="file"
+                accept="image/*"
+                capture="environment"
+                hidden
+              >
+
+              <button
+                class="eq-btn ghost"
+                id="spClear"
+                type="button"
+                hidden
+              >
+                Remove photo
+              </button>
+            </div>
+          </div>
+
+          <div class="sp-fields">
+            <label class="eq-f">
+              Length (m)
+              <input id="sp_len" type="number" min="0" step="0.1">
+            </label>
+
+            <label class="eq-f">
+              Width (m)
+              <input id="sp_wid" type="number" min="0" step="0.1">
+            </label>
+
+            <label class="eq-f">
+              Height (m)
+              <input
+                id="sp_hei"
+                type="number"
+                min="0"
+                step="0.1"
+                placeholder="Optional"
+              >
+            </label>
+
+            <p class="sp-note" id="spCalc"></p>
+
+            <label class="eq-f full">
+              What would you like to change?
+              <textarea id="spNote"></textarea>
+            </label>
+
+            <div class="eq-actions">
+              <button class="eq-btn" id="spSave" type="button">
+                Save my space
+              </button>
+
+              <button class="eq-btn ghost" id="spSend" type="button">
+                Share with a designer
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html">
+        <span class="brand-mark">h<span>u</span>e</span>
+        <span class="brand-caption">HOME · DESIGN · EXPRESSION</span>
+      </a>
+
+      <span class="footer-note">
+        Thoughtfully made for the way you live.
+      </span>
+
+      <div class="footer-links">
+        <a href="explore.html">Explore styles</a>
+        <a href="budget.html">Budget planner</a>
+      </div>
+
+      <span class="copyright">© 2026 HUE Studio</span>
+    </footer>
+
+    <div class="settings-backdrop" id="settingsBackdrop"></div>
+
+    <aside
+      class="settings-panel"
+      id="settingsPanel"
+      aria-hidden="true"
+      aria-label="Appearance settings"
+    >
+      <div class="settings-head">
+        <div>
+          <div class="eyebrow">MAKE IT COMFORTABLE</div>
+          <h2>Your settings</h2>
+        </div>
+
+        <button
+          class="close-settings"
+          id="settingsClose"
+          type="button"
+          aria-label="Close settings"
+        >
+          ×
+        </button>
+      </div>
+
+      <p class="settings-description">
+        Choose the look that feels right to you. Your preference is saved on
+        this device.
+      </p>
+
+      <div class="setting-group">
+        <span class="setting-label">APPEARANCE</span>
+
+        <button
+          class="theme-option selected"
+          data-theme-choice="light"
+          type="button"
+        >
+          <span class="theme-preview light-preview"></span>
+          <span>
+            <strong>Light mode</strong>
+            <small>Warm, airy, easy on the eyes</small>
+          </span>
+          <i>✓</i>
+        </button>
+
+        <button
+          class="theme-option"
+          data-theme-choice="dark"
+          type="button"
+        >
+          <span class="theme-preview dark-preview"></span>
+          <span>
+            <strong>Dark mode</strong>
+            <small>Deep, calm, low-glare contrast</small>
+          </span>
+          <i>✓</i>
+        </button>
+
+        <button
+          class="theme-option"
+          data-theme-choice="system"
+          type="button"
+        >
+          <span class="theme-preview system-preview"></span>
+          <span>
+            <strong>System default</strong>
+            <small>Follow your device setting</small>
+          </span>
+          <i>✓</i>
+        </button>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">ACCENT COLOR</span>
+
+        <div class="accent-options">
+          <button
+            class="accent-option selected"
+            data-accent="#b7654a"
+            style="--accent: #b7654a"
+            type="button"
+            aria-label="Terracotta"
+          ></button>
+
+          <button
+            class="accent-option"
+            data-accent="#7d8572"
+            style="--accent: #7d8572"
+            type="button"
+            aria-label="Sage"
+          ></button>
+
+          <button
+            class="accent-option"
+            data-accent="#8b6b9b"
+            style="--accent: #8b6b9b"
+            type="button"
+            aria-label="Muted plum"
+          ></button>
+
+          <button
+            class="accent-option"
+            data-accent="#b28b48"
+            style="--accent: #b28b48"
+            type="button"
+            aria-label="Ochre"
+          ></button>
+        </div>
+
+        <small class="setting-help">
+          Personalize the highlight color across HUE.
+        </small>
+      </div>
+
+      <div class="settings-bottom">
+        <span>HUE · HOME DESIGN EXPRESSION</span>
+        <button id="resetSettings" type="button">Reset preferences</button>
+      </div>
+    </aside>
+
+    <div
+      class="toast-message"
+      id="toastMessage"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script src="shared.js"></script>
+    <script src="catalog.js"></script>
+    <script src="plus.js"></script>
+    <script src="i18n.js"></script>
+  </body>
+</html>
