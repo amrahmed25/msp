@@ -98,6 +98,11 @@ const khalidAmr={
         description: "Tabibak is a doctor appointment booking website that helps users find doctors, explore their profiles, and book appointments through a simple and user-friendly interface.",
         technologies: ["HTML", "CSS","Tailwind CSS", "JavaScript"],
       },
+
+      {
+        title: "Task 12 - HUE_Interior_App ",
+        folder: "./students/khalidAmr/Tasks/HUE_Interior_App/",
+      },
     ]
   };
   export default khalidAmr;

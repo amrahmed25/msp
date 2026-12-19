@@ -1,0 +1,558 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#17110d">
+    <title>Welcome to HUE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="showcase.css">
+  </head>
+
+  <body class="lx-body">
+    <main class="lx-stage" id="stage">
+      <div class="lx-scene" aria-hidden="true">
+        <div class="lx-slide on" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85');background-position:center 55%"></div>
+        <div class="lx-slide" style="background-image:url('https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1800&q=85');background-position:center"></div>
+        <div class="lx-slide" style="background-image:url('https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1800&q=85');background-position:center"></div>
+        <div class="lx-slide" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85');background-position:center"></div>
+      </div>
+
+      <div class="lx-glass-back" aria-hidden="true"></div>
+
+      <section class="lx-panel" aria-label="Sign in to HUE">
+        <a class="brand" href="index.html" aria-label="HUE">
+          <span class="brand-mark">h<span>u</span>e</span>
+          <span class="brand-caption">HOME · DESIGN · EXPRESSION</span>
+        </a>
+
+        <div class="lx-box">
+          <h1 class="lx-title" id="formTitle">Come on in.</h1>
+          <p class="lx-sub" id="formSubtitle">Your next favorite space starts with a few ideas.</p>
+
+          <div class="lx-tabs" role="tablist">
+            <button class="active" id="loginTab" type="button">Log in</button>
+            <button id="signupTab" type="button">Create account</button>
+          </div>
+
+          <form id="authForm" novalidate>
+            <label class="lx-field" id="nameField" hidden>
+              Your name
+              <input type="text" id="userName" placeholder="What should we call you?" autocomplete="name">
+            </label>
+
+            <div id="emailFields">
+              <label class="lx-field">
+                Email address
+                <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+              </label>
+
+              <label class="lx-field">
+                Password
+                <span class="lx-pass">
+                  <input type="password" id="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required>
+                  <button class="lx-eye" id="togglePass" type="button" aria-label="Show password">Show</button>
+                </span>
+              </label>
+
+              <div class="lx-row">
+                <label><input type="checkbox" id="rememberMe" checked> Keep me signed in</label>
+                <a href="#" id="forgotPassword">Forgot password?</a>
+              </div>
+            </div>
+
+            <label class="lx-field" id="phoneField" hidden>
+              Phone number
+              <input type="tel" id="phoneNum" placeholder="01X XXXX XXXX" autocomplete="tel">
+            </label>
+
+            <button class="lx-submit" type="submit" id="authSubmit">
+              Log in to HUE <span>↗</span>
+            </button>
+
+            <div class="lx-msg" id="authMessage" role="status"></div>
+
+            <div class="lx-or"><span>or continue with</span></div>
+
+            <div class="lx-social">
+              <button type="button" data-soc="Google"><b>G</b>Google</button>
+              <button type="button" data-soc="Facebook"><b>f</b>Facebook</button>
+              <button type="button" id="phoneMode"><b>☎</b>Phone</button>
+            </div>
+          </form>
+
+          <p class="lx-foot">
+            This is a front-end demo, so no real account is created.<br>
+            <a href="home.html">Explore without signing in</a> &nbsp;·&nbsp;
+            <a href="contact.html">See our work</a>
+          </p>
+        </div>
+      </section>
+
+      <div class="lx-tools">
+        <button
+          class="lx-tool"
+          id="lxImmersive"
+          type="button"
+          aria-label="Hide the panel and view the room"
+          title="View the room">
+          <svg class="ic-expand" viewBox="0 0 24 24">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+          </svg>
+          <svg class="ic-collapse" viewBox="0 0 24 24">
+            <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
+          </svg>
+        </button>
+
+        <button
+          class="lx-tool"
+          id="settingsToggle"
+          type="button"
+          aria-label="Open appearance settings"
+          title="Appearance settings">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lx-caption">
+        <h2 class="lx-mood" id="moodName" aria-live="polite">Warm modern living</h2>
+
+        <div class="lx-chips" role="group" aria-label="Choose a mood">
+          <button class="lx-chip on" data-i="0" type="button">Warm modern living</button>
+          <button class="lx-chip" data-i="1" type="button">Modern organic</button>
+          <button class="lx-chip" data-i="2" type="button">Contemporary bold</button>
+          <button class="lx-chip" data-i="3" type="button">Quiet luxury</button>
+        </div>
+
+        <a class="lx-view" href="contact.html#work">
+          View our work <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </main>
+
+    <div class="settings-backdrop" id="settingsBackdrop"></div>
+
+    <aside class="settings-panel" id="settingsPanel" aria-hidden="true" aria-label="Appearance settings">
+      <div class="settings-head">
+        <div>
+          <div class="eyebrow">MAKE IT COMFORTABLE</div>
+          <h2>Your settings</h2>
+        </div>
+        <button class="close-settings" id="settingsClose" aria-label="Close settings">×</button>
+      </div>
+
+      <p class="settings-description">
+        Choose the look that feels right to you. Your preference is saved on this device.
+      </p>
+
+      <div class="setting-group">
+        <span class="setting-label">APPEARANCE</span>
+
+        <button class="theme-option selected" data-theme-choice="light">
+          <span class="theme-preview light-preview"></span>
+          <span>
+            <strong>Light mode</strong>
+            <small>Warm, airy, easy on the eyes</small>
+          </span>
+          <i>✓</i>
+        </button>
+
+        <button class="theme-option" data-theme-choice="dark">
+          <span class="theme-preview dark-preview"></span>
+          <span>
+            <strong>Dark mode</strong>
+            <small>Deep, calm, low-glare contrast</small>
+          </span>
+          <i>✓</i>
+        </button>
+
+        <button class="theme-option" data-theme-choice="system">
+          <span class="theme-preview system-preview"></span>
+          <span>
+            <strong>System default</strong>
+            <small>Follow your device setting</small>
+          </span>
+          <i>✓</i>
+        </button>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">ACCENT COLOR</span>
+
+        <div class="accent-options">
+          <button class="accent-option selected" data-accent="#b7654a" style="--accent:#b7654a" aria-label="Terracotta"></button>
+          <button class="accent-option" data-accent="#7d8572" style="--accent:#7d8572" aria-label="Sage"></button>
+          <button class="accent-option" data-accent="#8b6b9b" style="--accent:#8b6b9b" aria-label="Muted plum"></button>
+          <button class="accent-option" data-accent="#b28b48" style="--accent:#b28b48" aria-label="Ochre"></button>
+        </div>
+
+        <small class="setting-help">Personalize the highlight color across HUE.</small>
+      </div>
+
+      <div class="settings-bottom">
+        <span>HUE · HOME DESIGN EXPRESSION</span>
+        <button id="resetSettings">Reset preferences</button>
+      </div>
+    </aside>
+
+    <div class="toast-message" id="toastMessage" role="status" aria-live="polite"></div>
+
+    <script src="shared.js"></script>
+    <script src="auth-config.js"></script>
+
+    <script>
+      (() => {
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+        const slides = $$('.lx-slide');
+        const chips = $$('.lx-chip');
+        const name = $('#moodName');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let idx = 0, timer;
+
+        function show(i) {
+          idx = (i + slides.length) % slides.length;
+          slides.forEach((s, k) => s.classList.toggle('on', k === idx));
+
+          chips.forEach((c, k) => {
+            c.classList.toggle('on', k === idx);
+            c.setAttribute('aria-pressed', k === idx);
+          });
+
+          name.textContent = chips[idx].textContent;
+        }
+
+        function auto() {
+          clearInterval(timer);
+          if (!reduce) {
+            timer = setInterval(() => show(idx + 1), 7000);
+          }
+        }
+
+        chips.forEach(c => c.addEventListener('click', () => {
+          show(+c.dataset.i);
+          auto();
+        }));
+
+        auto();
+
+        $('#lxImmersive').addEventListener('click', () => {
+          const on = document.body.classList.toggle('lx-immersive');
+          $('#lxImmersive').setAttribute(
+            'aria-label',
+            on ? 'Show the sign-in panel' : 'Hide the panel and view the room'
+          );
+        });
+
+        const AC = window.HUE_AUTH || {};
+        const ACC = 'hueAccounts';
+
+        const go = (email, name, extra) => {
+          try {
+            localStorage.setItem('hueDemoUser', JSON.stringify(Object.assign({
+              email, name
+            }, extra || {})));
+          } catch (e) {}
+
+          location.href = 'home.html';
+        };
+
+        const getAcc = () => {
+          try {
+            return JSON.parse(localStorage.getItem(ACC) || '[]');
+          } catch (e) {
+            return [];
+          }
+        };
+
+        const finish = (prov, email, name, pic) => {
+          try {
+            const a = getAcc().filter(x => !(x.p === prov && x.e === email));
+
+            a.unshift({
+              p: prov,
+              e: email,
+              n: name,
+              pic: pic || ''
+            });
+
+            localStorage.setItem(ACC, JSON.stringify(a.slice(0, 6)));
+          } catch (e) {}
+
+          $('#authMessage').textContent = 'Welcome, ' + name + '.';
+
+          setTimeout(() => go(email, name, {
+            provider: prov,
+            picture: pic || ''
+          }), 500);
+        };
+
+        const loadScript = src => new Promise((ok, no) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = ok;
+          s.onerror = no;
+          document.head.appendChild(s);
+        });
+
+        const msg = t => {
+          $('#authMessage').textContent = t;
+        };
+
+       
+        let gClient = null;
+
+        if (AC.googleClientId) {
+          loadScript('https://accounts.google.com/gsi/client').then(() => {
+            gClient = google.accounts.oauth2.initTokenClient({
+              client_id: AC.googleClientId,
+              scope: 'openid email profile',
+              prompt: 'select_account',
+
+              callback: async (r) => {
+                if (r.error) {
+                  msg('Google sign-in was cancelled.');
+                  return;
+                }
+
+                try {
+                  const u = await (
+                    await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                      headers: {
+                        Authorization: 'Bearer ' + r.access_token
+                      }
+                    })
+                  ).json();
+
+                  finish('google', u.email, u.name || u.email, u.picture);
+                } catch (e) {
+                  msg('Could not read your Google profile. Try again.');
+                }
+              }
+            });
+          }).catch(() => msg('Could not load Google sign-in. Check your connection.'));
+        }
+
+       
+        let fbReady = false;
+
+        if (AC.facebookAppId) {
+          loadScript('https://connect.facebook.net/en_US/sdk.js').then(() => {
+            FB.init({
+              appId: AC.facebookAppId,
+              cookie: true,
+              xfbml: false,
+              version: 'v19.0'
+            });
+
+            fbReady = true;
+          }).catch(() => msg('Could not load Facebook sign-in.'));
+        }
+
+        
+        const PROV = {
+          google: {
+            name: 'Google',
+            mark: 'G',
+            color: '#4285f4'
+          },
+          facebook: {
+            name: 'Facebook',
+            mark: 'f',
+            color: '#1877f2'
+          }
+        };
+
+        function chooser(prov) {
+          const P = PROV[prov];
+          const list = getAcc().filter(a => a.p === prov);
+          const ov = document.createElement('div');
+
+          ov.className = 'ac-overlay';
+
+          ov.innerHTML = '<div class="ac-card" role="dialog" aria-modal="true" aria-label="Choose an account"><button class="ac-x" type="button" aria-label="Close">×</button><div class="ac-logo"></div><h2>Choose an account</h2><p class="ac-to"></p><div class="ac-list"></div><form class="ac-form" hidden novalidate><label>Name<input type="text" class="ac-name" placeholder="Your name" autocomplete="name"></label><label>Email<input type="email" class="ac-email" placeholder="you@example.com" autocomplete="email"></label><div class="ac-err" role="alert"></div><button class="ac-go" type="submit">Continue</button></form><p class="ac-demo">Demo mode · real device accounts appear once a ' + P.name + ' ID is added in auth-config.js</p></div>';
+
+          ov.querySelector('.ac-logo').innerHTML =
+            '<b style="background:' + P.color + '">' + P.mark + '</b><span>Sign in with ' + P.name + '</span>';
+
+          ov.querySelector('.ac-to').textContent = 'to continue to HUE';
+
+          const L = ov.querySelector('.ac-list');
+          const F = ov.querySelector('.ac-form');
+
+          const row = (ini, top, sub, fn, cls) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ac-row' + (cls ? ' ' + cls : '');
+
+            const av = document.createElement('span');
+            av.className = 'ac-av';
+            av.textContent = ini;
+
+            const d = document.createElement('span');
+            const s1 = document.createElement('strong');
+            s1.textContent = top;
+            d.appendChild(s1);
+
+            if (sub) {
+              const s2 = document.createElement('small');
+              s2.textContent = sub;
+              d.appendChild(s2);
+            }
+
+            b.append(av, d);
+            b.addEventListener('click', fn);
+            L.appendChild(b);
+          };
+
+          list.forEach(a => row(
+            (a.n || a.e)[0].toUpperCase(),
+            a.n,
+            a.e,
+            () => {
+              close();
+              finish(prov, a.e, a.n, a.pic);
+            }
+          ));
+
+          row('+', 'Use another account', '', () => {
+            L.hidden = true;
+            F.hidden = false;
+            F.querySelector('.ac-name').focus();
+          }, 'ac-add');
+
+          F.addEventListener('submit', e => {
+            e.preventDefault();
+
+            const n = F.querySelector('.ac-name').value.trim();
+            const m = F.querySelector('.ac-email').value.trim();
+
+            if (!/^\S+@\S+\.\S+$/.test(m)) {
+              F.querySelector('.ac-err').textContent = 'Enter a valid email address.';
+              return;
+            }
+
+            close();
+            finish(prov, m.toLowerCase(), n || m.split('@')[0], '');
+          });
+
+          const close = () => {
+            ov.remove();
+            document.removeEventListener('keydown', esc);
+          };
+
+          const esc = e => {
+            if (e.key === 'Escape') {
+              close();
+            }
+          };
+
+          ov.addEventListener('click', e => {
+            if (e.target === ov || e.target.closest('.ac-x')) {
+              close();
+            }
+          });
+
+          document.addEventListener('keydown', esc);
+          document.body.appendChild(ov);
+        }
+
+        $$('[data-soc]').forEach(b => b.addEventListener('click', () => {
+          const prov = b.dataset.soc.toLowerCase();
+          msg('');
+
+          if (prov === 'google' && AC.googleClientId) {
+            if (gClient) {
+              gClient.requestAccessToken();
+            } else {
+              msg('Google sign-in is still loading, try again in a second.');
+            }
+            return;
+          }
+
+          if (prov === 'facebook' && AC.facebookAppId) {
+            if (!fbReady) {
+              msg('Facebook sign-in is still loading, try again in a second.');
+              return;
+            }
+
+            FB.login(r => {
+              if (!r.authResponse) {
+                msg('Facebook sign-in was cancelled.');
+                return;
+              }
+
+              FB.api('/me', {
+                fields: 'name,email,picture'
+              }, u => finish(
+                'facebook',
+                u.email || ('fb-' + u.id),
+                u.name,
+                u.picture && u.picture.data && u.picture.data.url
+              ));
+            }, {
+              scope: 'public_profile,email'
+            });
+
+            return;
+          }
+
+          chooser(prov);
+        }));
+
+        let ph = false;
+
+        $('#phoneMode').addEventListener('click', () => {
+          ph = !ph;
+          $('#emailFields').hidden = ph;
+          $('#phoneField').hidden = !ph;
+          $('#phoneMode').lastChild.textContent = ph ? 'Email' : 'Phone';
+          $('#authMessage').textContent = '';
+        });
+
+        $('#authForm').addEventListener('submit', e => {
+          if (!ph) {
+            return;
+          }
+
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          const n = $('#phoneNum').value.replace(/\D/g, '');
+
+          if (n.length < 10) {
+            $('#authMessage').textContent = 'Enter a valid phone number.';
+            return;
+          }
+
+          go(n, n);
+        }, true);
+
+        const pass = $('#password');
+        const eye = $('#togglePass');
+
+        eye.addEventListener('click', () => {
+          const hide = pass.type === 'password';
+          pass.type = hide ? 'text' : 'password';
+          eye.textContent = hide ? 'Hide' : 'Show';
+          eye.setAttribute('aria-label', hide ? 'Hide password' : 'Show password');
+        });
+      })();
+    </script>
+
+    <script src="i18n.js"></script>
+  </body>
+</html>
