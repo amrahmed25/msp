@@ -102,6 +102,8 @@ const khalidAmr={
       {
         title: "Task 12 - HUE_Interior_App ",
         folder: "./students/khalidAmr/Tasks/HUE_Interior_App/",
+        github: "https://github.com/amrahmed25/msp/tree/main/students/khalidAmr/Tasks/HUE_Interior_App"
+
       },
     ]
   };
